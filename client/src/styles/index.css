@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --bg: 18 19 24;
+  --surface: 26 28 35;
+  --raised: 34 37 46;
+  --line: 45 49 60;
+  --fg: 234 236 242;
+  --muted: 148 154 170;
+  --violet: 148 132 255;
+  --cyan: 84 214 232;
+  --blue: 96 165 250;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: 246 247 250;
+  --surface: 255 255 255;
+  --raised: 240 241 246;
+  --line: 223 226 235;
+  --fg: 20 22 30;
+  --muted: 92 99 117;
+  --violet: 107 87 238;
+  --cyan: 8 138 168;
+  --blue: 37 99 235;
+  color-scheme: light;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-bg font-sans text-fg antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: rgb(var(--violet) / 0.35); }
+  :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .glass { @apply rounded-2xl border border-line/70 bg-surface/60 backdrop-blur-xl; }
+  .text-gradient { background: linear-gradient(100deg, rgb(var(--violet)), rgb(var(--blue)) 55%, rgb(var(--cyan))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bg-gradient-brand { background: linear-gradient(100deg, rgb(var(--violet)), rgb(var(--blue)) 55%, rgb(var(--cyan))); }
+
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-gradient-brand text-[#0c0d12] hover:brightness-110 active:scale-[0.98]; }
+  .btn-outline { @apply btn border border-line bg-transparent text-fg hover:border-violet/60 hover:bg-raised; }
+  .btn-ghost { @apply btn text-muted hover:bg-raised hover:text-fg; }
+  .btn-danger { @apply btn border border-red-500/40 text-red-400 hover:bg-red-500/10; }
+  .btn-sm { @apply min-h-[36px] px-3 py-1.5 text-xs; }
+
+  .input { @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/70 transition focus:border-violet focus:outline-none focus:ring-2 focus:ring-violet/30; }
+  .label { @apply mb-1.5 block text-sm font-medium text-fg; }
+  .hint { @apply mt-1 text-xs text-muted; }
+  .error-text { @apply mt-1 text-xs text-red-400; }
+  .chip { @apply inline-flex items-center rounded-full border border-line bg-raised px-2.5 py-1 text-xs text-muted; }
+}
+
+.skeleton { position: relative; overflow: hidden; background: rgb(var(--raised)); border-radius: 0.75rem; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(var(--fg) / 0.06), transparent); animation: shimmer 1.4s infinite; }
+
+.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 99px; }
+
+.prose { --tw-prose-body: rgb(var(--fg) / 0.88); --tw-prose-headings: rgb(var(--fg)); --tw-prose-links: rgb(var(--cyan)); --tw-prose-bold: rgb(var(--fg)); --tw-prose-code: rgb(var(--cyan)); --tw-prose-quotes: rgb(var(--fg)); --tw-prose-quote-borders: rgb(var(--violet)); --tw-prose-hr: rgb(var(--line)); --tw-prose-th-borders: rgb(var(--line)); --tw-prose-td-borders: rgb(var(--line)); --tw-prose-bullets: rgb(var(--muted)); --tw-prose-counters: rgb(var(--muted)); }
+.prose pre { background: rgb(var(--surface)); border: 1px solid rgb(var(--line)); }
+.prose code { font-family: 'JetBrains Mono', monospace; font-weight: 400; }
+.prose :not(pre) > code { background: rgb(var(--raised)); padding: 0.15em 0.4em; border-radius: 6px; }
+.prose :not(pre) > code::before, .prose :not(pre) > code::after { content: none; }

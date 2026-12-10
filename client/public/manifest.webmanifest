@@ -1,0 +1,9 @@
+{
+  "name": "Arjun Choudhary | Portfolio",
+  "short_name": "Arjun",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121318",
+  "theme_color": "#121318",
+  "icons": [{ "src": "/favicon.png", "sizes": "192x192", "type": "image/png" }]
+}
